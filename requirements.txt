@@ -1,0 +1,32 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# GHOST WATERMARK X - Requirements
+# Python 3.11+ Required
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Telegram client library (async)
+telethon==1.36.0
+
+# Async file I/O operations
+aiofiles==23.2.1
+
+# Image processing engine
+Pillow==10.4.0
+
+# Rich terminal UI (beautiful logs + panels)
+rich==13.7.1
+
+# Environment variable loading
+python-dotenv==1.0.1
+
+# Async HTTP support (used by telethon internally)
+aiohttp==3.9.5
+
+# Cryptography (required by telethon)
+cryptg==0.4.0
+
+# Optional: Faster TgCrypto for telethon
+pyaes==1.6.1
+rsa==4.9
+
+# Optional: For better performance
+uvloop==0.19.0; sys_platform != "win32"

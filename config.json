@@ -1,0 +1,55 @@
+{
+  "_comment": "GHOST WATERMARK X - Master Configuration File",
+  "_version": "2.0.0",
+
+  "api_id": 36421171,
+  "api_hash": "069627fa19eb45a775ce87939f1768c5",
+  "bot_token": "8469622714:AAGnEcRmfYtEEOLJ7vfIEHJ0NBhHESPOUZ4",
+
+  "worker_count": 3,
+  "max_queue_size": 50,
+  "max_file_size_mb": 2000,
+
+  "temp_dir": "/tmp/ghost_watermark",
+  "config_file": "config.json",
+  "log_level": "INFO",
+
+  "ffmpeg_path": "ffmpeg",
+  "ffprobe_path": "ffprobe",
+  "use_gpu": false,
+
+  "download_timeout": 3600,
+  "processing_timeout": 7200,
+  "upload_timeout": 3600,
+
+  "max_retries": 3,
+  "retry_delay": 5.0,
+  "progress_update_interval": 3.0,
+
+  "watermark_defaults": {
+    "text": "🎬 GHOST WATERMARK X",
+    "mode": "bouncing",
+    "font_size": 36,
+    "opacity": 0.6,
+    "speed": 2.0,
+    "color": "white",
+    "shadow": true,
+    "shadow_color": "black",
+    "shadow_offset": 2,
+    "rotation_speed": 2.0,
+    "position": "bottom_right",
+    "margin": 20,
+    "scale": 1.0,
+    "float_amplitude": 30.0,
+    "float_frequency": 0.05,
+    "tile_spacing_x": 200,
+    "tile_spacing_y": 150,
+    "tile_angle": -45.0,
+    "cinematic_bar_height": 0.1,
+    "opacity_min": 0.2,
+    "opacity_max": 0.9,
+    "opacity_speed": 0.02,
+    "layer_count": 3,
+    "bounce": true
+  }
+}

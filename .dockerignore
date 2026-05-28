@@ -1,0 +1,57 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# GHOST WATERMARK X - Docker Ignore File
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+.env/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Logs
+logs/
+*.log
+
+# Temp files
+/tmp/
+*.tmp
+
+# Test files
+tests/
+test_*.py
+pytest.ini
+.coverage
+
+# Documentation
+*.md
+docs/
+
+# Session files (generated at runtime)
+*.session
+*.session-journal
+
+# Environment secrets (use Docker env vars instead)
+.env
+.env.local
+.env.production

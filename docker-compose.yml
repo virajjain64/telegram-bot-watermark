@@ -1,0 +1,113 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# GHOST WATERMARK X - Docker Compose Production Stack
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+version: '3.9'
+
+services:
+
+  # ── Main Bot Service ─────────────────────────────────────────────────────────
+  ghost_watermark_bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    
+    image: ghost-watermark-x:latest
+    container_name: ghost_watermark_x
+    
+    # Always restart unless manually stopped
+    restart: unless-stopped
+    
+    # Environment configuration
+    environment:
+      # ── Telegram Credentials ────────────────────────────────────────────────
+      - API_ID=36421171
+      - API_HASH=069627fa19eb45a775ce87939f1768c5
+      - BOT_TOKEN=8469622714:AAGnEcRmfYtEEOLJ7vfIEHJ0NBhHESPOUZ4
+      
+      # ── Performance Settings ────────────────────────────────────────────────
+      - WORKER_COUNT=3
+      - MAX_QUEUE_SIZE=50
+      - MAX_FILE_SIZE_MB=2000
+      
+      # ── Paths ───────────────────────────────────────────────────────────────
+      - TEMP_DIR=/tmp/ghost_watermark
+      
+      # ── FFmpeg ──────────────────────────────────────────────────────────────
+      - FFMPEG_PATH=ffmpeg
+      - FFPROBE_PATH=ffprobe
+      - USE_GPU=false
+      
+      # ── Logging ─────────────────────────────────────────────────────────────
+      - LOG_LEVEL=INFO
+      - PYTHONUNBUFFERED=1
+    
+    # Volume mounts
+    volumes:
+      # Config persistence
+      - ./config.json:/app/config.json:rw
+      # Session file persistence (keeps login across restarts)
+      - bot_sessions:/app
+      # Temporary processing files
+      - ghost_temp:/tmp/ghost_watermark
+      # Log files
+      - ./logs:/app/logs:rw
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+          cpus: '3.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+    
+    # Log rotation
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "100m"
+        max-file: "5"
+        labels: "service=ghost_watermark_bot"
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import asyncio, telethon; print('healthy')"]
+      interval: 60s
+      timeout: 15s
+      retries: 5
+      start_period: 30s
+
+
+  # ── GPU Variant (Uncomment if you have NVIDIA GPU) ───────────────────────────
+  # ghost_watermark_bot_gpu:
+  #   extends:
+  #     service: ghost_watermark_bot
+  #   environment:
+  #     - USE_GPU=true
+  #   runtime: nvidia
+  #   environment:
+  #     - NVIDIA_VISIBLE_DEVICES=all
+  #     - NVIDIA_DRIVER_CAPABILITIES=video,compute,utility
+
+
+# ── Named Volumes ─────────────────────────────────────────────────────────────
+volumes:
+  ghost_temp:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=10g,mode=1777"
+  
+  bot_sessions:
+    driver: local
+
+
+# ── Networks ──────────────────────────────────────────────────────────────────
+networks:
+  default:
+    name: ghost_watermark_network
+    driver: bridge
